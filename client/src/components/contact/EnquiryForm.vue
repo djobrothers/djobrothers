@@ -137,7 +137,7 @@
           id="message"
           v-model="form.message"
           rows="4"
-          :class="['form-input', { 'input-error': fieldErrors.message }]"
+          :class="['form-input textarea-input', { 'input-error': fieldErrors.message }]"
           :placeholder="t('form.messagePlaceholder')"
         ></textarea>
         <span v-if="fieldErrors.message" class="error-msg">{{ fieldErrors.message }}</span>

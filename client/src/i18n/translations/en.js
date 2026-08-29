@@ -702,8 +702,12 @@ export default {
     service: "Service Category of Interest",
     selectService: "Select a Service Category",
     message: "Project Scope / Technical Requirements",
+    messagePlaceholder:
+      "e.g. Provide details about your engineering project, technical requirements, scope, or site location...",
     submit: "Submit Consultation Request",
+    submitBtn: "Submit Consultation Request",
     sending: "Submitting Request...",
+    submitting: "Submitting Request...",
     successTitle: "Request Submitted Successfully!",
     successMessage:
       "Thank you for reaching out. Our engineering directors have received your inquiry and will contact you within 24 hours.",

@@ -582,8 +582,11 @@ export default {
     service: '感兴趣的服务类别',
     selectService: '选择服务类别',
     message: '项目范围 / 技术需求',
+    messagePlaceholder: '例如：请描述您的工程项目范围、技术要求或现场位置等详细信息...',
     submit: '提交咨询申请',
+    submitBtn: '提交咨询申请',
     sending: '正在提交...',
+    submitting: '正在提交...',
     successTitle: '申请提交成功！',
     successMessage: '感谢您的联系。我们的工程总监已收到您的咨询，并将尽快回复您。',
     anotherRequest: '提交另一个申请'

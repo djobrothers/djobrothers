@@ -582,8 +582,11 @@ export default {
     service: 'Categoría de Servicio de Interés',
     selectService: 'Seleccione una Categoría',
     message: 'Alcance del Proyecto / Requisitos Técnicos',
+    messagePlaceholder: 'ej. Describa los detalles de su proyecto de ingeniería, requisitos técnicos, alcance o ubicación...',
     submit: 'Enviar Solicitud de Consulta',
+    submitBtn: 'Enviar Solicitud de Consulta',
     sending: 'Enviando Solicitud...',
+    submitting: 'Enviando Solicitud...',
     successTitle: '¡Solicitud Enviada con Éxito!',
     successMessage: 'Gracias por comunicarse con nosotros. Nuestros directores de ingeniería han recibido su consulta y le responderán pronto.',
     anotherRequest: 'Enviar Otra Solicitud'

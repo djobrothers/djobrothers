@@ -582,8 +582,11 @@ export default {
     service: 'Interessierender Leistungsbereich',
     selectService: 'Kategorie auswählen',
     message: 'Projektumfang / Technische Anforderungen',
+    messagePlaceholder: 'z. B. Beschreiben Sie Ihren Projektumfang, technische Anforderungen oder Details zum Standort...',
     submit: 'Beratungsanfrage absenden',
+    submitBtn: 'Beratungsanfrage absenden',
     sending: 'Wird gesendet...',
+    submitting: 'Wird gesendet...',
     successTitle: 'Anfrage erfolgreich übermittelt!',
     successMessage: 'Vielen Dank für Ihre Anfrage. Unsere Ingenieurdirektoren werden sich in Kürze mit Ihnen in Verbindung setzen.',
     anotherRequest: 'Weitere Anfrage senden'
