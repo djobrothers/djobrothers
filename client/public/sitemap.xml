@@ -1,63 +1,106 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+>
   <url>
     <loc>https://djobrothers.com/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+
+    <!-- Featured Advert Images for Google & Bing Image Search -->
+    <image:image>
+      <image:loc>https://djobrothers.com/campaigns/drilling-rig/rig-helideck.jpg</image:loc>
+      <image:title>Offshore Jack-Up Drilling Rig For Sale — Certified Helideck &amp; Upper Deck</image:title>
+      <image:caption>Offshore Jack-Up Drilling Rig available for immediate acquisition and technical inspection via DJO Brothers Limited.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://djobrothers.com/campaigns/drilling-rig/rig-derrick.jpg</image:loc>
+      <image:title>Offshore Drilling Rig For Sale — Main Steel Lattice Derrick &amp; Drill Floor</image:title>
+      <image:caption>Heavy steel lattice drilling mast, enclosed drill floor module, overhead hoisting gear, and jack-up leg support structure.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://djobrothers.com/campaigns/drilling-rig/rig-mud-system.jpg</image:loc>
+      <image:title>Offshore Drilling Rig For Sale — High-Pressure Mud &amp; Bulk Storage Systems</image:title>
+      <image:caption>Industrial vertical bulk and mud pressure vessels with flanged high-flow manifolds.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://djobrothers.com/campaigns/drilling-rig/rig-control-office.jpg</image:loc>
+      <image:title>Offshore Drilling Rig For Sale — Onboard Operations &amp; Marine VHF Office</image:title>
+      <image:caption>Dedicated rig command office outfitted with marine VHF communications and HSE gear.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://djobrothers.com/campaigns/drilling-rig/rig-galley.jpg</image:loc>
+      <image:title>Offshore Drilling Rig For Sale — Commercial Stainless-Steel Crew Galley</image:title>
+      <image:caption>Turnkey offshore crew kitchen fitted with heavy-duty Vulcan commercial ranges and stainless extraction.</image:caption>
+    </image:image>
+
+    <!-- Featured Live Rig Operation Video for Google Video Search -->
+    <video:video>
+      <video:thumbnail_loc>https://djobrothers.com/campaigns/drilling-rig/rig-derrick.jpg</video:thumbnail_loc>
+      <video:title>Active Top Drive &amp; Rotary Table Operations — Offshore Drilling Rig For Sale</video:title>
+      <video:description>Live field footage of the Offshore Jack-Up Drilling Rig for sale showing the operational top drive assembly, elevator links, and active rotary table.</video:description>
+      <video:content_loc>https://djobrothers.com/campaigns/drilling-rig/rig-drilling-operation.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
+
   <url>
     <loc>https://djobrothers.com/about</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://djobrothers.com/services</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://djobrothers.com/services/hardware-procurement-sales</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://djobrothers.com/services/heavy-machinery-barge-hire</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://djobrothers.com/services/factory-hardware-installation</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://djobrothers.com/services/cybersecurity-consultation</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://djobrothers.com/services/factory-hardware-installation</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://djobrothers.com/services/hardware-procurement-sales</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://djobrothers.com/services/civil-engineering</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://djobrothers.com/services/heavy-machinery-barge-hire</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://djobrothers.com/services/solar-installation</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://djobrothers.com/contact</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

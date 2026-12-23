@@ -235,6 +235,17 @@
           </div>
         </div>
       </transition>
+      <!-- Semantic indexable listing of all active advert slides for search engine crawlers & screen readers -->
+      <section v-if="activeCampaigns.length > 1" class="sr-only-seo" aria-label="All featured asset views">
+        <article v-for="camp in activeCampaigns" :key="`seo-${camp.id}`">
+          <h4>{{ camp.title }}</h4>
+          <p>{{ camp.subtitle }}</p>
+          <p v-if="camp.offerTag">{{ camp.offerTag }}</p>
+          <router-link :to="{ path: '/contact', query: { service: camp.targetService, campaign: camp.id } }">
+            {{ camp.ctaText || 'Enquire Now' }} — {{ camp.title }}
+          </router-link>
+        </article>
+      </section>
     </div>
 
     <!-- Classic Engineering Operations Hub Fallback when campaigns are turned off -->
@@ -465,11 +476,18 @@ onUnmounted(() => {
 <style scoped>
 .spotlight-wrapper {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .spotlight-card {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 1.75rem;
   border-radius: 24px;
   background: var(--glass-bg);
@@ -553,7 +571,10 @@ html.light-mode .accent-indigo {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .spotlight-badge {
@@ -569,8 +590,10 @@ html.light-mode .accent-indigo {
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
+  flex: 0 1 auto;
   min-width: 0;
   max-width: 100%;
+  overflow: hidden;
 }
 
 .badge-label {
@@ -660,6 +683,10 @@ html.light-mode .accent-indigo {
   display: flex;
   flex-direction: column;
   gap: 1.05rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 /* Pronounced Orientation-Aware Media Stage */
@@ -845,8 +872,12 @@ html.light-mode .accent-indigo {
 /* Classic Asset Thumbnail Filmstrip */
 .thumb-strip {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.45rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .thumb-item {
@@ -923,20 +954,28 @@ html.light-mode .accent-indigo {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .spotlight-title {
   font-size: 1.48rem;
   font-weight: 800;
   color: var(--color-text-primary);
-  line-height: 1.22;
+  line-height: 1.24;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .spotlight-subtitle {
   font-size: 0.93rem;
   color: var(--color-text-secondary);
   line-height: 1.58;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .highlights-row {
@@ -973,6 +1012,10 @@ html.light-mode .accent-indigo {
   gap: 0.9rem;
   padding-top: 0.95rem;
   border-top: 1px solid var(--glass-border);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .footer-meta {
@@ -980,19 +1023,24 @@ html.light-mode .accent-indigo {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.5rem 0.65rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .offer-tag {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--spotlight-accent);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .slide-dots {
   display: flex;
   align-items: center;
   gap: 0.18rem;
+  flex-shrink: 0;
 }
 
 .dot-btn {
@@ -1022,11 +1070,17 @@ html.light-mode .accent-indigo {
 }
 
 .spotlight-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 0.95rem 1.5rem;
   font-size: 0.98rem;
   font-weight: 700;
   border-radius: 12px;
+  margin: 0;
 }
 
 .cta-icon {
@@ -1170,6 +1224,18 @@ html.light-mode .accent-indigo {
 .hub-footer {
   padding-top: 1rem;
   border-top: 1px solid var(--glass-border);
+}
+
+.sr-only-seo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Slide Cross-Fade Transition */

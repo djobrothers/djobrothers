@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
+Allow: /campaigns/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /campaigns/
+
+User-agent: Googlebot-Video
+Allow: /campaigns/
+
+User-agent: Bingbot
+Allow: /
 
 Sitemap: https://djobrothers.com/sitemap.xml

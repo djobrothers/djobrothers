@@ -2,11 +2,11 @@
   <div class="home-page">
     
     <!-- Hero Section -->
-    <section class="hero-section bg-tech-grid">
+    <section :class="['hero-section bg-tech-grid', { 'hero-has-campaign': hasActiveCampaign }]">
       <div class="glow-bg glow-1 animate-pulse-glow"></div>
       <div class="glow-bg glow-2"></div>
 
-      <div class="container relative">
+      <div class="container hero-container relative">
         <div :class="['hero-grid', { 'has-active-campaign': hasActiveCampaign }]">
           
           <!-- Left Column -->
@@ -271,11 +271,12 @@ const hasActiveCampaign = computed(() => activeCampaigns.value.length > 0);
   min-height: 85vh;
   display: flex;
   align-items: center;
-  padding-top: calc(7.5rem + var(--promo-offset, 0px));
+  padding-top: calc(var(--header-height, 118px) + 1.5rem);
   padding-bottom: 5.5rem;
   background-color: var(--bg-navy-950);
   transition: background-color 0.3s ease, padding-top 0.25s ease;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: hidden;
 }
 
 .glow-bg {
@@ -304,13 +305,21 @@ const hasActiveCampaign = computed(() => activeCampaigns.value.length > 0);
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.75rem;
   align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-visual,
+.hero-content {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-visual {
-  scroll-margin-top: calc(6.5rem + var(--promo-offset, 0px));
+  scroll-margin-top: calc(var(--header-height, 110px) + 0.5rem);
 }
 
 /* Mobile & Tablet: When a campaign is active, Advert Spotlight appears FIRST before the main hero header */
@@ -320,12 +329,12 @@ const hasActiveCampaign = computed(() => activeCampaigns.value.length > 0);
 
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 3.5rem;
   }
 
   .hero-grid.has-active-campaign {
-    grid-template-columns: 0.86fr 1.14fr;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
     gap: 3rem;
   }
 
@@ -743,13 +752,29 @@ const hasActiveCampaign = computed(() => activeCampaigns.value.length > 0);
 /* Tablets & Small Laptops */
 @media (max-width: 768px) {
   .hero-section {
-    padding-top: calc(4.85rem + var(--promo-offset, 0px));
+    padding-top: calc(var(--header-height, 114px) + 0.5rem);
     padding-bottom: 3.5rem;
   }
 
-  .hero-grid.has-active-campaign .hero-visual {
-    margin-left: -1.5rem;
-    margin-right: -1.5rem;
+  .hero-section.hero-has-campaign {
+    padding-top: var(--header-height, 114px);
+  }
+
+  /* Clean zero-overflow edge-to-edge mobile advert without negative margins */
+  .hero-section.hero-has-campaign .hero-container {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: 100%;
+  }
+
+  .hero-section.hero-has-campaign .hero-content {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .hero-section.hero-has-campaign .hero-visual {
+    width: 100%;
+    margin: 0;
   }
 
   .hero-title {
@@ -789,17 +814,21 @@ const hasActiveCampaign = computed(() => activeCampaigns.value.length > 0);
 /* Mobile Phones */
 @media (max-width: 640px) {
   .hero-section {
-    padding-top: calc(4.9rem + var(--promo-offset, 0px));
+    padding-top: calc(var(--header-height, 112px) + 0.35rem);
     padding-bottom: 2.5rem;
+  }
+
+  .hero-section.hero-has-campaign {
+    padding-top: var(--header-height, 112px);
+  }
+
+  .hero-section.hero-has-campaign .hero-content {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
   }
 
   .hero-grid {
     gap: 2rem;
-  }
-
-  .hero-grid.has-active-campaign .hero-visual {
-    margin-left: -1.15rem;
-    margin-right: -1.15rem;
   }
 
   .hero-content {
@@ -1034,13 +1063,17 @@ const hasActiveCampaign = computed(() => activeCampaigns.value.length > 0);
 /* Very Small Screens (iPhone SE, Galaxy S8) */
 @media (max-width: 380px) {
   .hero-section {
-    padding-top: calc(4.6rem + var(--promo-offset, 0px));
+    padding-top: calc(var(--header-height, 108px) + 0.25rem);
     padding-bottom: 2rem;
   }
 
-  .hero-grid.has-active-campaign .hero-visual {
-    margin-left: -1rem;
-    margin-right: -1rem;
+  .hero-section.hero-has-campaign {
+    padding-top: var(--header-height, 108px);
+  }
+
+  .hero-section.hero-has-campaign .hero-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   .hero-title {

@@ -1,5 +1,5 @@
 <template>
-  <header :class="['app-header', { 'scrolled': isScrolled, 'has-promo': showPromoBar }]">
+  <header ref="headerRef" :class="['app-header', { 'scrolled': isScrolled, 'has-promo': showPromoBar }]">
     <!-- Top Executive Announcement Ribbon -->
     <PromoRibbon />
 
@@ -204,26 +204,37 @@ import { t } from '../../i18n';
 
 const router = useRouter();
 const route = useRoute();
+const headerRef = ref(null);
 const isScrolled = ref(false);
 const mobileMenuOpen = ref(false);
 
 const { isDark, toggleTheme } = useTheme();
 const { activeCampaigns, showPromoBar } = useCampaigns();
 
-const syncPromoOffset = (visible) => {
-  if (typeof document !== 'undefined') {
-    document.documentElement.style.setProperty('--promo-offset', visible ? '40px' : '0px');
+let headerResizeObserver = null;
+
+const syncHeaderMetrics = () => {
+  if (typeof document === 'undefined') return;
+  document.documentElement.style.setProperty('--promo-offset', showPromoBar.value ? '40px' : '0px');
+  if (headerRef.value) {
+    const height = Math.ceil(headerRef.value.getBoundingClientRect().height);
+    if (height > 0) {
+      document.documentElement.style.setProperty('--header-height', `${height}px`);
+    }
   }
 };
 
-watch(showPromoBar, (val) => syncPromoOffset(val), { immediate: true });
+watch(showPromoBar, () => {
+  syncHeaderMetrics();
+  setTimeout(syncHeaderMetrics, 320);
+}, { immediate: true });
 
 const goToFeaturedOffers = () => {
   mobileMenuOpen.value = false;
   if (route.path === '/') {
     const el = document.getElementById('featured-campaign');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
   }
@@ -235,12 +246,24 @@ const handleScroll = () => {
 };
 
 onMounted(() => {
-  syncPromoOffset(showPromoBar.value);
+  syncHeaderMetrics();
   window.addEventListener('scroll', handleScroll);
+  window.addEventListener('resize', syncHeaderMetrics);
+  if (typeof ResizeObserver !== 'undefined' && headerRef.value) {
+    headerResizeObserver = new ResizeObserver(() => {
+      syncHeaderMetrics();
+    });
+    headerResizeObserver.observe(headerRef.value);
+  }
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  window.removeEventListener('resize', syncHeaderMetrics);
+  if (headerResizeObserver) {
+    headerResizeObserver.disconnect();
+    headerResizeObserver = null;
+  }
 });
 </script>
 
