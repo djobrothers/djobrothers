@@ -7,7 +7,7 @@
       <div class="glow-bg glow-2"></div>
 
       <div class="container relative">
-        <div class="hero-grid">
+        <div :class="['hero-grid', { 'has-active-campaign': hasActiveCampaign }]">
           
           <!-- Left Column -->
           <div class="hero-content">
@@ -59,74 +59,9 @@
             </div>
           </div>
 
-          <!-- Right Column Card -->
-          <div class="hero-visual">
-            <div class="glass-panel visual-card">
-              <div class="visual-header">
-                <div class="live-status">
-                  <div class="live-dot"></div>
-                  <span class="status-label">{{ t('home.hub.statusLabel') }}</span>
-                </div>
-                <span class="status-badge">{{ t('home.hub.matrixActive') }}</span>
-              </div>
-
-              <!-- Interactive Node Info -->
-              <div class="node-box">
-                <div class="node-target">
-                  <span>{{ t('home.hub.scopeLabel') }}</span>
-                  <span class="target-status">{{ t('home.hub.operational') }}</span>
-                </div>
-
-                <div class="node-grid">
-                  <div class="node-card">
-                    <div class="node-title">
-                      <span>{{ t('home.hub.radarTitle') }}</span>
-                      <Radio class="node-icon text-sky" />
-                    </div>
-                    <div class="node-val">{{ t('home.hub.radarSub') }}</div>
-                  </div>
-
-                  <div class="node-card">
-                    <div class="node-title">
-                      <span>{{ t('home.hub.fleetTitle') }}</span>
-                      <Ship class="node-icon text-teal" />
-                    </div>
-                    <div class="node-val">{{ t('home.hub.fleetSub') }}</div>
-                  </div>
-
-                  <div class="node-card">
-                    <div class="node-title">
-                      <span>{{ t('home.hub.factoryTitle') }}</span>
-                      <Factory class="node-icon text-emerald" />
-                    </div>
-                    <div class="node-val">{{ t('home.hub.factorySub') }}</div>
-                  </div>
-
-                  <div class="node-card">
-                    <div class="node-title">
-                      <span>{{ t('home.hub.cyberTitle') }}</span>
-                      <Lock class="node-icon text-indigo" />
-                    </div>
-                    <div class="node-val">{{ t('home.hub.cyberSub') }}</div>
-                  </div>
-                </div>
-
-                <div class="node-ai">
-                  <div class="ai-label">
-                    <Cpu class="ai-icon" />
-                    <span>{{ t('home.hub.aiLabel') }}</span>
-                  </div>
-                  <span class="ai-time">{{ t('home.hub.aiTime') }}</span>
-                </div>
-              </div>
-
-              <div class="visual-footer">
-                <router-link to="/services" class="btn-primary w-full justify-center">
-                  <Wrench class="btn-icon" />
-                  <span>{{ t('home.hub.btnExplore') }}</span>
-                </router-link>
-              </div>
-            </div>
+          <!-- Right Column: Featured Marketing & Advert Spotlight -->
+          <div id="featured-campaign" class="hero-visual">
+            <HeroCampaignSpotlight />
           </div>
 
         </div>
@@ -294,7 +229,7 @@
     </section>
 
     <!-- Enquiry Form Preview -->
-    <section class="section-padding enquiry-preview-section">
+    <section id="home-enquiry" class="section-padding enquiry-preview-section">
       <div class="container">
         <div class="enquiry-grid">
           <div class="enquiry-text space-y-4">
@@ -318,10 +253,16 @@
 </template>
 
 <script setup>
-import { Shield, ShieldCheck, Sun, Building2, Cpu, Eye, Radio, ChevronRight, ArrowRight, CheckCircle, Lock, Award, Activity, Factory, ShoppingBag, HardHat, Ship, Wrench } from 'lucide-vue-next';
+import { computed } from 'vue';
+import { ShieldCheck, Sun, Building2, ChevronRight, ArrowRight, Lock, Award, Activity, Factory, ShoppingBag, HardHat, Ship, Wrench } from 'lucide-vue-next';
 import SectionHeader from '../components/common/SectionHeader.vue';
 import EnquiryForm from '../components/contact/EnquiryForm.vue';
+import HeroCampaignSpotlight from '../components/home/HeroCampaignSpotlight.vue';
+import { useCampaigns } from '../composables/useCampaigns';
 import { t } from '../i18n';
+
+const { activeCampaigns } = useCampaigns();
+const hasActiveCampaign = computed(() => activeCampaigns.value.length > 0);
 </script>
 
 <style scoped>
@@ -330,10 +271,10 @@ import { t } from '../i18n';
   min-height: 85vh;
   display: flex;
   align-items: center;
-  padding-top: 7.5rem;
+  padding-top: calc(7.5rem + var(--promo-offset, 0px));
   padding-bottom: 5.5rem;
   background-color: var(--bg-navy-950);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, padding-top 0.25s ease;
   overflow: hidden;
 }
 
@@ -364,13 +305,32 @@ import { t } from '../i18n';
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3.5rem;
+  gap: 2.75rem;
   align-items: center;
+}
+
+.hero-visual {
+  scroll-margin-top: calc(6.5rem + var(--promo-offset, 0px));
+}
+
+/* Mobile & Tablet: When a campaign is active, Advert Spotlight appears FIRST before the main hero header */
+.hero-grid.has-active-campaign .hero-visual {
+  order: -1;
 }
 
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+  }
+
+  .hero-grid.has-active-campaign {
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: 3rem;
+  }
+
+  .hero-grid.has-active-campaign .hero-visual {
+    order: 0;
   }
 }
 
@@ -438,141 +398,6 @@ import { t } from '../i18n';
   color: var(--color-text-muted);
   margin-top: 0.35rem;
   font-weight: 500;
-}
-
-/* Right Card */
-.visual-card {
-  padding: 1.75rem;
-  border-color: var(--color-border-glow);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.visual-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.live-status {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.live-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: #10B981;
-  box-shadow: 0 0 10px #10B981;
-  animation: pulse 2s infinite;
-}
-
-.status-label {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.status-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-electric-600);
-  background: var(--color-electric-light);
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-}
-
-.node-box {
-  padding: 1.25rem 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.node-target {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-}
-
-.target-status {
-  color: #10B981;
-}
-
-.node-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
-}
-
-.node-card {
-  padding: 0.85rem;
-  background: var(--bg-navy-900);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.node-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.775rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.node-icon {
-  width: 16px;
-  height: 16px;
-}
-
-.node-val {
-  font-size: 0.725rem;
-  color: var(--color-text-muted);
-}
-
-.node-ai {
-  padding: 0.85rem 1rem;
-  background: linear-gradient(90deg, rgba(2, 132, 199, 0.1), rgba(13, 148, 136, 0.1));
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.8125rem;
-}
-
-.ai-label {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.ai-icon {
-  width: 18px;
-  height: 18px;
-  color: var(--color-electric-600);
-}
-
-.ai-time {
-  font-size: 0.75rem;
-  color: var(--color-electric-600);
-  font-weight: 700;
-}
-
-.visual-footer {
-  padding-top: 1rem;
-  border-top: 1px solid var(--glass-border);
 }
 
 /* Overview Section */
@@ -889,6 +714,7 @@ import { t } from '../i18n';
 .enquiry-preview-section {
   background-color: var(--bg-navy-900);
   transition: background-color 0.3s ease;
+  scroll-margin-top: calc(5.5rem + var(--promo-offset, 0px));
 }
 
 .enquiry-grid {
@@ -917,8 +743,13 @@ import { t } from '../i18n';
 /* Tablets & Small Laptops */
 @media (max-width: 768px) {
   .hero-section {
-    padding-top: 6rem;
+    padding-top: calc(4.85rem + var(--promo-offset, 0px));
     padding-bottom: 3.5rem;
+  }
+
+  .hero-grid.has-active-campaign .hero-visual {
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
   }
 
   .hero-title {
@@ -958,12 +789,17 @@ import { t } from '../i18n';
 /* Mobile Phones */
 @media (max-width: 640px) {
   .hero-section {
-    padding-top: 5rem;
+    padding-top: calc(4.9rem + var(--promo-offset, 0px));
     padding-bottom: 2.5rem;
   }
 
   .hero-grid {
     gap: 2rem;
+  }
+
+  .hero-grid.has-active-campaign .hero-visual {
+    margin-left: -1.15rem;
+    margin-right: -1.15rem;
   }
 
   .hero-content {
@@ -997,77 +833,6 @@ import { t } from '../i18n';
   .stat-label {
     font-size: 0.7rem;
     margin-top: 0.2rem;
-  }
-
-  /* Right side visual card on mobile */
-  .visual-card {
-    padding: 1.15rem;
-  }
-
-  .visual-header {
-    padding-bottom: 0.85rem;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .status-label {
-    font-size: 0.775rem;
-  }
-
-  .status-badge {
-    font-size: 0.65rem;
-    padding: 0.2rem 0.45rem;
-  }
-
-  .node-box {
-    padding: 0.85rem 0;
-    gap: 0.75rem;
-  }
-
-  .node-target {
-    font-size: 0.75rem;
-  }
-
-  .node-grid {
-    gap: 0.6rem;
-  }
-
-  .node-card {
-    padding: 0.65rem;
-    border-radius: 10px;
-    gap: 0.3rem;
-  }
-
-  .node-title {
-    font-size: 0.7rem;
-  }
-
-  .node-icon {
-    width: 13px;
-    height: 13px;
-  }
-
-  .node-val {
-    font-size: 0.65rem;
-  }
-
-  .node-ai {
-    padding: 0.65rem 0.75rem;
-    font-size: 0.75rem;
-    border-radius: 10px;
-  }
-
-  .ai-icon {
-    width: 15px;
-    height: 15px;
-  }
-
-  .ai-time {
-    font-size: 0.65rem;
-  }
-
-  .visual-footer {
-    padding-top: 0.75rem;
   }
 
   /* Overview Section */
@@ -1269,8 +1034,13 @@ import { t } from '../i18n';
 /* Very Small Screens (iPhone SE, Galaxy S8) */
 @media (max-width: 380px) {
   .hero-section {
-    padding-top: 4.5rem;
+    padding-top: calc(4.6rem + var(--promo-offset, 0px));
     padding-bottom: 2rem;
+  }
+
+  .hero-grid.has-active-campaign .hero-visual {
+    margin-left: -1rem;
+    margin-right: -1rem;
   }
 
   .hero-title {

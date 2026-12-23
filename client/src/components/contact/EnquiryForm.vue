@@ -1,5 +1,5 @@
 <template>
-  <div class="glass-panel form-card">
+  <div :class="['glass-panel form-card', { 'offer-highlighted': isHighlighted }]">
     <div class="form-header space-y-3">
       <div class="badge-tech">
         <Send class="badge-icon" />
@@ -9,6 +9,28 @@
       <p class="form-subtitle">
         {{ t('form.subtitle') }}
       </p>
+
+      <!-- Active Advert / Offer Context Pill (Shown when arriving via a Campaign CTA) -->
+      <transition name="offer-fade">
+        <div v-if="selectedOffer" class="offer-context-banner">
+          <div class="offer-context-left">
+            <Sparkles class="offer-context-icon" />
+            <div class="offer-context-text">
+              <span class="offer-context-label">Selected Featured Offer</span>
+              <span class="offer-context-title">{{ selectedOffer.title }}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="offer-context-clear"
+            aria-label="Clear selected offer"
+            title="Clear selected offer"
+            @click="handleClearOffer"
+          >
+            <X class="close-icon" />
+          </button>
+        </div>
+      </transition>
     </div>
 
     <!-- Floating Toast Notifications (Teleported to Body for top viewport visibility on mobile & desktop) -->
@@ -158,14 +180,19 @@
 </template>
 
 <script setup>
-import { ref, reactive, watch, onUnmounted } from 'vue';
+import { ref, reactive, watch, onMounted, onUnmounted } from 'vue';
 import { submitEnquiry } from '../../services/api';
-import { User, Mail, Phone, Shield, ChevronDown, Send, CheckCircle2, AlertCircle, Loader2, X } from 'lucide-vue-next';
+import { useCampaigns } from '../../composables/useCampaigns';
+import { User, Mail, Phone, Shield, ChevronDown, Send, CheckCircle2, AlertCircle, Loader2, X, Sparkles } from 'lucide-vue-next';
 import { t } from '../../i18n';
 
 const props = defineProps({
   initialService: { type: String, default: 'Cybersecurity Consultation' }
 });
+
+const { selectedOffer, highlightTrigger, clearSelectedOffer } = useCampaigns();
+const isHighlighted = ref(false);
+let highlightTimer = null;
 
 const form = reactive({
   full_name: '',
@@ -175,9 +202,51 @@ const form = reactive({
   message: ''
 });
 
+const applySelectedOffer = (offer) => {
+  if (!offer) return;
+  if (offer.service) {
+    form.service = offer.service;
+  }
+  if (offer.message) {
+    form.message = offer.message;
+  }
+};
+
+const pulseFormHighlight = () => {
+  if (highlightTimer) clearTimeout(highlightTimer);
+  isHighlighted.value = true;
+  highlightTimer = setTimeout(() => {
+    isHighlighted.value = false;
+  }, 1800);
+};
+
+onMounted(() => {
+  if (selectedOffer.value) {
+    applySelectedOffer(selectedOffer.value);
+  }
+});
+
 watch(() => props.initialService, (newVal) => {
   if (newVal) form.service = newVal;
 });
+
+watch(selectedOffer, (offer) => {
+  if (offer) {
+    applySelectedOffer(offer);
+  }
+});
+
+watch(highlightTrigger, () => {
+  if (selectedOffer.value) {
+    applySelectedOffer(selectedOffer.value);
+    pulseFormHighlight();
+  }
+});
+
+const handleClearOffer = () => {
+  clearSelectedOffer();
+  form.message = '';
+};
 
 const isSubmitting = ref(false);
 const successMessage = ref('');
@@ -202,6 +271,7 @@ const triggerAutoDismiss = (seconds = 7) => {
 
 onUnmounted(() => {
   if (autoDismissTimer) clearTimeout(autoDismissTimer);
+  if (highlightTimer) clearTimeout(highlightTimer);
 });
 
 const validateClientSide = () => {
@@ -266,6 +336,7 @@ const handleSubmit = async () => {
     form.phone_number = '';
     form.message = '';
     form.service = props.initialService;
+    clearSelectedOffer();
   } catch (err) {
     if (err.errors && Array.isArray(err.errors)) {
       err.errors.forEach(e => { fieldErrors[e.field] = e.message; });
@@ -287,6 +358,95 @@ const handleSubmit = async () => {
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-card);
   border-radius: 20px;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.form-card.offer-highlighted {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25), var(--shadow-card);
+}
+
+.offer-context-banner {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.offer-context-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.offer-context-icon {
+  width: 18px;
+  height: 18px;
+  color: #F59E0B;
+  flex-shrink: 0;
+}
+
+.offer-context-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.offer-context-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #F59E0B;
+}
+
+html.light-mode .offer-context-label,
+html.light-mode .offer-context-icon {
+  color: #B45309;
+}
+
+.offer-context-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.offer-context-clear {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.offer-context-clear:hover {
+  color: var(--color-text-primary);
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.offer-fade-enter-active,
+.offer-fade-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.offer-fade-enter-from,
+.offer-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 @media (min-width: 768px) {

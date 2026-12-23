@@ -1,6 +1,10 @@
 <template>
-  <header :class="['app-header', { 'scrolled': isScrolled }]">
-    <div class="container header-container">
+  <header :class="['app-header', { 'scrolled': isScrolled, 'has-promo': showPromoBar }]">
+    <!-- Top Executive Announcement Ribbon -->
+    <PromoRibbon />
+
+    <div class="header-bar">
+      <div class="container header-container">
       
       <!-- Brand Logo -->
       <router-link to="/" class="brand-logo">
@@ -80,6 +84,16 @@
           </div>
         </div>
 
+        <button
+          v-if="activeCampaigns.length > 0"
+          type="button"
+          class="nav-offers-pill"
+          @click="goToFeaturedOffers"
+        >
+          <span class="offers-dot"></span>
+          <span>Featured Offers</span>
+        </button>
+
         <router-link to="/contact" class="nav-link" active-class="nav-link-active">{{ t('nav.contact') }}</router-link>
       </nav>
 
@@ -121,6 +135,7 @@
           <X v-else class="toggle-icon" />
         </button>
       </div>
+      </div>
     </div>
 
     <!-- Mobile Drawer -->
@@ -132,6 +147,14 @@
       </div>
 
       <router-link @click="mobileMenuOpen = false" to="/" class="mobile-link">{{ t('nav.home') }}</router-link>
+      <button
+        v-if="activeCampaigns.length > 0"
+        type="button"
+        class="mobile-link mobile-offers-link"
+        @click="goToFeaturedOffers"
+      >
+        <Sparkles class="link-icon text-amber" /> Featured Offers
+      </button>
       <router-link @click="mobileMenuOpen = false" to="/about" class="mobile-link">{{ t('nav.about') }}</router-link>
       
       <div class="mobile-services-group">
@@ -169,23 +192,50 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
-import { Shield, ShieldCheck, Lock, Factory, ShoppingBag, HardHat, Ship, Sun as SunIcon, Moon, ChevronDown, Menu, X, ArrowRight } from 'lucide-vue-next';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import { Lock, Factory, ShoppingBag, HardHat, Ship, Sun as SunIcon, Moon, ChevronDown, Menu, X, ArrowRight, Sparkles } from 'lucide-vue-next';
 import BrandLogoIcon from './BrandLogoIcon.vue';
 import LanguageSelector from './LanguageSelector.vue';
+import PromoRibbon from './PromoRibbon.vue';
 import { useTheme } from '../../composables/useTheme';
+import { useCampaigns } from '../../composables/useCampaigns';
 import { t } from '../../i18n';
 
+const router = useRouter();
+const route = useRoute();
 const isScrolled = ref(false);
 const mobileMenuOpen = ref(false);
 
 const { isDark, toggleTheme } = useTheme();
+const { activeCampaigns, showPromoBar } = useCampaigns();
+
+const syncPromoOffset = (visible) => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.style.setProperty('--promo-offset', visible ? '40px' : '0px');
+  }
+};
+
+watch(showPromoBar, (val) => syncPromoOffset(val), { immediate: true });
+
+const goToFeaturedOffers = () => {
+  mobileMenuOpen.value = false;
+  if (route.path === '/') {
+    const el = document.getElementById('featured-campaign');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+  }
+  router.push({ path: '/', hash: '#featured-campaign' });
+};
 
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 20;
 };
 
 onMounted(() => {
+  syncPromoOffset(showPromoBar.value);
   window.addEventListener('scroll', handleScroll);
 });
 
@@ -201,18 +251,71 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1.25rem 0;
   transition: all 0.3s ease;
   background-color: transparent;
 }
 
-.app-header.scrolled {
-  padding: 0.85rem 0;
+.header-bar {
+  padding: 1.15rem 0;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.app-header.scrolled .header-bar {
+  padding: 0.78rem 0;
   background-color: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--glass-border);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.nav-offers-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #F59E0B;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+html.light-mode .nav-offers-pill {
+  color: #B45309;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.nav-offers-pill:hover {
+  background: rgba(245, 158, 11, 0.2);
+  transform: translateY(-1px);
+}
+
+.offers-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 8px #F59E0B;
+}
+
+.mobile-offers-link {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #F59E0B;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+html.light-mode .mobile-offers-link {
+  color: #B45309;
 }
 
 .header-container {

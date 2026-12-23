@@ -83,23 +83,33 @@ import { ref, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { MapPin, Phone, Mail, Clock, ShieldCheck } from 'lucide-vue-next';
 import EnquiryForm from '../components/contact/EnquiryForm.vue';
+import { useCampaigns } from '../composables/useCampaigns';
 import { t } from '../i18n';
 
 const route = useRoute();
-const selectedService = ref('Security Hardware');
+const { getCampaignById, setSelectedOffer } = useCampaigns();
+const selectedService = ref('Cybersecurity Consultation');
 
-const updateServiceFromQuery = () => {
+const syncFromQuery = () => {
+  if (route.query.campaign) {
+    const campaign = getCampaignById(String(route.query.campaign));
+    if (campaign) {
+      selectedService.value = campaign.targetService;
+      setSelectedOffer(campaign);
+      return;
+    }
+  }
   if (route.query.service) {
     selectedService.value = String(route.query.service);
   }
 };
 
-onMounted(() => { updateServiceFromQuery(); });
-watch(() => route.query.service, () => { updateServiceFromQuery(); });
+onMounted(() => { syncFromQuery(); });
+watch(() => [route.query.service, route.query.campaign], () => { syncFromQuery(); });
 </script>
 
 <style scoped>
-.page-wrapper { padding-top: 5rem; padding-bottom: 5rem; }
+.page-wrapper { padding-top: calc(5rem + var(--promo-offset, 0px)); padding-bottom: 5rem; }
 .page-banner { padding: 4rem 0; background: var(--bg-navy-950); border-bottom: 1px solid var(--glass-border); transition: background-color 0.3s ease; }
 .banner-content { max-width: 800px; display: flex; flex-direction: column; gap: 1rem; }
 .page-title { font-size: 3rem; font-weight: 800; color: var(--color-text-primary); line-height: 1.1; }
@@ -136,7 +146,7 @@ watch(() => route.query.service, () => { updateServiceFromQuery(); });
 
 @media (max-width: 640px) {
   .page-wrapper {
-    padding-top: 4rem;
+    padding-top: calc(4.25rem + var(--promo-offset, 0px));
     padding-bottom: 3rem;
   }
   .page-banner {

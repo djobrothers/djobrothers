@@ -81,7 +81,7 @@ a {
 
 /* Page Layout Wrapper & Banners */
 .page-wrapper {
-  padding-top: 5.5rem;
+  padding-top: calc(5.5rem + var(--promo-offset, 0px));
   padding-bottom: 5rem;
 }
 
@@ -440,7 +440,7 @@ html:not(.light-mode) .text-amber { color: #F59E0B; }
 /* Mobile Screen Responsiveness Polish (iPhone XR, Galaxy S9+, small devices <= 640px) */
 @media (max-width: 640px) {
   .hero-section {
-    padding-top: 5.5rem;
+    padding-top: calc(5.5rem + var(--promo-offset, 0px));
     padding-bottom: 3rem;
     min-height: auto;
   }
@@ -641,7 +641,7 @@ html:not(.light-mode) .text-amber { color: #F59E0B; }
 /* Very small screens (iPhone SE, Galaxy S8, etc.) */
 @media (max-width: 380px) {
   .hero-section {
-    padding-top: 5rem;
+    padding-top: calc(5rem + var(--promo-offset, 0px));
     padding-bottom: 2.5rem;
   }
 
